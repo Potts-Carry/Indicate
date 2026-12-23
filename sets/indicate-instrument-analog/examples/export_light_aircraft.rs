@@ -32,8 +32,8 @@ fn main() -> io::Result<()> {
             let offset = scenes.len();
             scenes.extend_from_slice(bytes);
             plates.push(format!(
-                r#"    {{"surface":"{:?}","drive":"{:?}","height_mm":{},"radius":{},"start":{},"end":{}}}"#,
-                plate.surface, plate.drive, plate.height_mm, plate.radius, offset, scenes.len()));
+                r#"    {{"surface":"{:?}","drive":"{:?}","height_mm":{},"radius":{},"lit":{},"start":{},"end":{}}}"#,
+                plate.surface, plate.drive, plate.height_mm, plate.radius, plate.lit, offset, scenes.len()));
         }
         records.push(format!(
             "  \"{}\": [\n{}\n  ]",

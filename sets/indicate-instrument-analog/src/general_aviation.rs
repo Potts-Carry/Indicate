@@ -6,15 +6,17 @@
 //! indications and hides failed pointers independently of the warning flags.
 //!
 //! The instruments follow the conventions of the Sigma Tek 5000B, the
-//! Mid-Continent 1394T100, and the KI 525A, KI 209A and KI 208A indicators.
+//! Mid-Continent 1394T100, and the KI 525A, KI 209A, KI 208A and KI 227 indicators.
 //! The artwork describes these instrument families. It has no manufacturer marks.
 
 use indicate_instrument_scene::{LayerId, SceneError, SceneWriter};
 
 mod attitude;
+mod beacons;
 mod coordinator;
 mod navigation;
 mod paint;
+pub mod windows;
 use paint::Brush;
 
 /// Width and height of the design square in scene units.
@@ -78,6 +80,14 @@ pub enum Drive {
     GlideFlag,
     /// Show the loss of heading information.
     HeadingFlag,
+    /// Point to the radio beacon. Stay at 90 degrees without a bearing.
+    Bearing,
+    /// Show the lamp of the outer marker while its tone sounds.
+    OuterMarker,
+    /// Show the lamp of the middle marker while its tone sounds.
+    MiddleMarker,
+    /// Show the lamp of the inner marker while its tone sounds.
+    InnerMarker,
 }
 
 type Draw = fn(&mut Brush<'_, '_>) -> Result<(), SceneError>;
@@ -93,6 +103,8 @@ pub struct Plate {
     pub height_mm: f32,
     /// Radius of the drawing as a fraction of the face radius.
     pub radius: f32,
+    /// Whether the plate gives off its own light.
+    pub lit: bool,
     draw: Draw,
 }
 
@@ -103,6 +115,7 @@ impl Plate {
             drive: Drive::Fixed,
             height_mm: 0.0,
             radius: 1.0,
+            lit: false,
             draw,
         }
     }
@@ -113,6 +126,7 @@ impl Plate {
             drive,
             height_mm,
             radius,
+            lit: false,
             draw,
         }
     }
@@ -123,7 +137,15 @@ impl Plate {
             drive,
             height_mm,
             radius: 1.0,
+            lit: false,
             draw,
+        }
+    }
+
+    const fn lamp(drive: Drive, height_mm: f32, draw: Draw) -> Self {
+        Self {
+            lit: true,
+            ..Self::raised(drive, height_mm, draw)
         }
     }
 
@@ -164,6 +186,14 @@ pub const INSTRUMENTS: &[Instrument] = &[
     Instrument {
         id: "vor-loc",
         plates: navigation::VOR_LOC,
+    },
+    Instrument {
+        id: "adf",
+        plates: beacons::ADF,
+    },
+    Instrument {
+        id: "marker-lamps",
+        plates: beacons::MARKER_LAMPS,
     },
 ];
 
