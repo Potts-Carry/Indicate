@@ -3,6 +3,7 @@ name = "indicate-instrument-registry"
 description = "Panel registry: shell composition of panel descriptors, init-time validation, and the cross-shell scene digest (ADR-0029, ADR-0033)"
 version = "0.1.0"
 edition.workspace = true
+license.workspace = true
 publish = false
 
 [lints]

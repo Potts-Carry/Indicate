@@ -117,3 +117,10 @@ hashes, REN-04 target timing, REN-02 glyph-pack integrity, the
 admission/digest bench smoke, the AIR-* requirement registry check, the
 standards-registry drift guard, the certification-claim guard, and the
 evidence trace gate over `docs/instruments/evidence-graph.evg`.
+
+## License
+
+Copyright (C) 2026 Fang Luo.
+
+Indicate is free software under the GNU Affero General Public License, version 3 or, at your
+option, any later version. The full text is in [LICENSE](LICENSE).

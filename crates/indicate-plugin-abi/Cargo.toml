@@ -3,6 +3,7 @@ name = "indicate-plugin-abi"
 description = "Signed .indpack plugin container codec and Wasm guest/host ABI definitions (PLUG-01)"
 version = "0.1.0"
 edition.workspace = true
+license.workspace = true
 publish = false
 
 [lints]

@@ -3,6 +3,7 @@ name = "indicate-instrument-analog"
 description = "Round analog instruments from one dial description: a 2D scene and a physical build a 3D backend extrudes (ADR-0029, ADR-0033)"
 version = "0.1.0"
 edition.workspace = true
+license.workspace = true
 publish = false
 
 [lints]

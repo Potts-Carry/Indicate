@@ -33,6 +33,7 @@ members = [
 
 [workspace.package]
 edition = "2024"
+license = "AGPL-3.0-or-later"
 
 [workspace.dependencies]
 libm = "0.2.16"
