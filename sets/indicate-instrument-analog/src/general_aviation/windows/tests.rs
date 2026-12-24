@@ -41,3 +41,45 @@ fn a_dme_window_shows_dashes_for_what_it_does_not_know() {
     assert_eq!(dme_at(10.0, 0.0), *b"10.0NM   0KT --M");
     assert_eq!(dme_at(50.0, 3.0), *b"50.0NM   3KT 99M");
 }
+
+#[test]
+fn a_transponder_window_shows_function_altitude_reply_and_code() {
+    let set = Transponder {
+        mode: TransponderMode::Altitude,
+        code: [1, 2, 0, 0],
+        flight_level: Some(35),
+        replying: true,
+        identifying: false,
+    };
+    assert_eq!(transponder(true, set), *b">ALT 035 R  1200");
+    let low = Transponder {
+        flight_level: Some(-4),
+        replying: false,
+        ..set
+    };
+    assert_eq!(transponder(false, low), *b" ALT -04    1200");
+    let blind = Transponder {
+        flight_level: None,
+        identifying: true,
+        ..set
+    };
+    assert_eq!(transponder(false, blind), *b" ALT --- ID 1200");
+}
+
+#[test]
+fn a_transponder_shows_its_altitude_only_when_it_reports_it() {
+    let show = |mode| {
+        transponder(
+            true,
+            Transponder {
+                mode,
+                code: [7, 0, 6, 1],
+                flight_level: Some(120),
+                ..Transponder::default()
+            },
+        )
+    };
+    assert_eq!(show(TransponderMode::On), *b">ON         7061");
+    assert_eq!(show(TransponderMode::Standby), *b">SBY        7061");
+    assert_eq!(show(TransponderMode::Off), *b">               ");
+}

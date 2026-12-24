@@ -93,6 +93,71 @@ pub fn dme(distance: Option<Distance>) -> Window {
     out
 }
 
+/// Position of the function switch of a transponder.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum TransponderMode {
+    /// No power.
+    #[default]
+    Off,
+    /// Power, but no replies.
+    Standby,
+    /// Replies with the code only.
+    On,
+    /// Replies with the code and the altitude.
+    Altitude,
+}
+
+/// What a transponder shows.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Transponder {
+    /// The function switch.
+    pub mode: TransponderMode,
+    /// The four digits of the code, from 0 to 7.
+    pub code: [u8; 4],
+    /// Pressure altitude in hundreds of feet, if the set has a source for it.
+    pub flight_level: Option<i32>,
+    /// The set answered an interrogation a moment ago.
+    pub replying: bool,
+    /// The set sends the identification pulse.
+    pub identifying: bool,
+}
+
+/// Show the function, the reported altitude, the reply light and the code.
+///
+/// The altitude shows only in the altitude position, because a radar receives
+/// it only there. `R` is the reply light, and `ID` takes its place while the
+/// set identifies.
+#[must_use]
+pub fn transponder(selected: bool, set: Transponder) -> Window {
+    let mut out = DARK;
+    put(&mut out, 0, chevron(selected));
+    let label = match set.mode {
+        TransponderMode::Off => return out,
+        TransponderMode::Standby => b"SBY",
+        TransponderMode::On => b"ON ",
+        TransponderMode::Altitude => b"ALT",
+    };
+    write(&mut out, 1, label);
+    if set.mode == TransponderMode::Altitude {
+        match set.flight_level {
+            Some(level) => {
+                number(&mut out, 5, 3, level.unsigned_abs(), b'0');
+                if level < 0 {
+                    put(&mut out, 5, b'-');
+                }
+            }
+            None => write(&mut out, 5, b"---"),
+        }
+    }
+    if set.identifying {
+        write(&mut out, 9, b"ID");
+    } else if set.replying {
+        put(&mut out, 9, b'R');
+    }
+    write(&mut out, 12, &set.code.map(|digit| b'0' + digit.min(7)));
+    out
+}
+
 /// The nearest whole number. A value that is not a number gives zero.
 fn whole(value: f32) -> u32 {
     (value.max(0.) + 0.5) as u32
