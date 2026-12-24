@@ -50,8 +50,8 @@ values so `git show <tag>` answers the question without a checkout.
   degrees without a bearing. `marker-lamps` has the outer, middle and
   inner lamps of an audio panel. `Plate::lit` identifies a plate that
   gives off light. `general_aviation::windows` writes the characters of
-  the navigation, direction finder and DME windows. No contract value
-  moves.
+  the navigation, direction finder, DME and transponder windows. No
+  contract value moves.
 - **The HUD draws the position integrity word on its own line.** The
   approach label row reads `LNAV BLND`, and `DGRD` or `EXCL` draws
   beneath it in the caution color. One long line reached past the gap in
