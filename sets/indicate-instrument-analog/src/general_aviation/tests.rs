@@ -36,3 +36,16 @@ fn independent_navigation_drives() {
     assert!(has(navigation::VOR_LOC, Drive::NavFlag));
     assert!(!has(navigation::VOR_LOC, Drive::Glide));
 }
+
+#[test]
+fn only_the_marker_lamps_give_light() {
+    for instrument in INSTRUMENTS {
+        for p in instrument.plates {
+            let lamp = matches!(
+                p.drive,
+                Drive::OuterMarker | Drive::MiddleMarker | Drive::InnerMarker
+            );
+            assert_eq!(p.lit, lamp, "{}", instrument.id);
+        }
+    }
+}
