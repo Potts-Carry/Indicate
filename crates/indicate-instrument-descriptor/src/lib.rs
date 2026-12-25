@@ -7,7 +7,7 @@
 #[cfg(test)]
 extern crate std;
 
-mod aux;
+mod aux_channel;
 mod config;
 mod context;
 mod criticality;
@@ -18,7 +18,7 @@ mod set;
 mod space;
 pub mod states;
 
-pub use aux::{AuxChannelId, AuxEntry, MAX_AUX_ENTRIES, custom_aux_id};
+pub use aux_channel::{AuxChannelId, AuxEntry, MAX_AUX_ENTRIES, custom_aux_id};
 pub use config::{
     CONFIG_BLOB_MAX, ConfigBlob, ConfigError, ConfigKey, EMPTY_CONFIG, V_SPEEDS_BANDS_BYTES,
     V_SPEEDS_EXTENDED_BYTES, decode_v_speeds_payload, encode_v_speeds_payload, keys,

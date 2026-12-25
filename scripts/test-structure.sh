@@ -17,6 +17,7 @@ cd "$root_dir"
 
 probe_dir="sets/indicate-tier-probe"
 probe_doc="docs/instruments/zz-structure-probe.md"
+name_probe_dir="docs/zz-structure-probe"
 worktree_probe_dir=".worktrees/zz-structure-probe"
 agent_probe_dir=".claude/worktrees/zz-structure-probe"
 lock_backup="$(mktemp)"
@@ -37,6 +38,7 @@ cleanup() {
     cp "$condition_backup" "$condition_file"
     rm -f "$condition_backup"
     rm -rf "$probe_dir"
+    rm -rf "$name_probe_dir"
     rm -rf "$worktree_probe_dir"
     rm -rf "$agent_probe_dir"
     rm -f "$probe_doc"
@@ -170,6 +172,38 @@ expect_term_refusal() {
 expect_term_refusal "InstrumentSceneKit" "InstrumentSceneKit"
 expect_term_refusal "IndicateAppleDisplay" "IndicateAppleDisplay"
 expect_term_refusal "Swift SceneKit backend" "Swift SceneKit backend"
+
+# A name that Windows reserves must be refused in any letter case, with or
+# without an extension, for a file and for a directory. A longer name that
+# only starts with a reserved one must pass. Matched on the message, because
+# the gate refuses for many reasons.
+expect_reserved_name() {
+    local verdict="$1" name="$2" output gate_status=0 actual=permitted
+    mkdir -p "$name_probe_dir/$(dirname "$name")"
+    printf 'Probe.\n' > "$name_probe_dir/$name"
+    output="$(INDICATE_STRUCTURE_SELFTEST_CHILD=1 bash scripts/check-structure.sh 2>&1)" \
+        || gate_status=$?
+    # Both halves: a finding with a zero exit status does not fail CI.
+    if [ "$gate_status" -ne 0 ] \
+        && printf '%s' "$output" | grep -q "Windows reserves this name"; then
+        actual=refused
+    fi
+    if [ "$actual" = "$verdict" ]; then
+        echo "ok: the name $name $verdict"
+        passed=$((passed + 1))
+    else
+        echo "REGRESSION: the name $name must be $verdict" >&2
+        failed=$((failed + 1))
+    fi
+    rm -rf "$name_probe_dir"
+}
+
+expect_reserved_name refused "aux.rs"
+expect_reserved_name refused "NUL"
+expect_reserved_name refused "Com1.tar.gz"
+expect_reserved_name refused "con/probe.md"
+expect_reserved_name permitted "aux_channel.md"
+expect_reserved_name permitted "console.md"
 
 # The display-reason completeness check: a variant outside `ALL` takes a
 # code no Rust test can see, and a duplicated slot then collides with an
