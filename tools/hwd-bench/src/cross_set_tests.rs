@@ -1,6 +1,10 @@
 //! Fixed and head-worn displays preserve the same automation meaning.
 #![allow(clippy::expect_used, clippy::panic)]
 
+// Only the flight-review example draws with the rasterizer, and `cargo test` does not count
+// examples when it looks for unused dependencies.
+use indicate_instrument_raster as _;
+
 use indicate_alerts::AlertOutput;
 use indicate_instrument_descriptor::{
     DrawContext, EMPTY_CONFIG, PanelDescriptor, RenderSpace, SceneTarget,
