@@ -8,7 +8,7 @@ use indicate_instrument_state::{FreshnessPolicy, GroupId, resolve};
 use indicate_intent::{EchoStatus, EchoSummary};
 use indicate_interaction::{TargetId, ViewPose3D};
 
-use crate::aux::{AuxChannelId, AuxEntry, custom_aux_id};
+use crate::aux_channel::{AuxChannelId, AuxEntry, custom_aux_id};
 use crate::config::ConfigBlob;
 use crate::context::{
     DRAW_CONTEXT_HEADER_BYTES, DrawContext, DrawContextWireError, decode_draw_context,

@@ -16,7 +16,7 @@ use indicate_interaction::{
 use super::DrawContext;
 
 mod state;
-use crate::aux::{AuxChannelId, AuxEntry, MAX_AUX_ENTRIES};
+use crate::aux_channel::{AuxChannelId, AuxEntry, MAX_AUX_ENTRIES};
 use crate::config::{ConfigBlob, ConfigError};
 use crate::space::UnderlayStatus;
 
