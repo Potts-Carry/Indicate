@@ -3,6 +3,7 @@
 # rustc/clippy lints:
 #   - no mod.rs files
 #   - no utils.rs / helpers.rs / common.rs files
+#   - no file or directory name that Windows reserves (aux.rs, nul, com1)
 #   - no tracked .rs file over 500 lines (excluding target/ and any
 #     /generated/ path)
 #   - no lib.rs over 100 lines
@@ -55,6 +56,20 @@ check_forbidden_filenames() {
                 ;;
         esac
     done < <(collect_rs_files)
+}
+
+# Windows reserves these device names in every directory, in any letter case
+# and with any extension. Git and Cargo refuse to check out a tree that holds
+# one, so a single such name stops every consumer that builds on Windows.
+check_windows_reserved_names() {
+    local path
+    while IFS= read -r path; do
+        echo "FORBIDDEN: $path (Windows reserves this name; the tree cannot be checked out there)" >&2
+        status=1
+    done < <(find . \
+        -type d \( -name target -o -name .git -o -name .worktrees \) -prune -o \
+        -type d -path './.claude/worktrees' -prune -o \
+        -print | grep -iE '/(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.[^/]*)?$' || true)
 }
 
 check_file_length() {
@@ -453,6 +468,7 @@ check_backend_boundary_terms() {
 }
 
 check_forbidden_filenames
+check_windows_reserved_names
 check_file_length
 check_function_length
 check_safety_palette_aliases

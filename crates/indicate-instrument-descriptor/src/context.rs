@@ -11,7 +11,7 @@ use indicate_instrument_state::{AircraftState, EngineSamples, PanelData, TankSam
 use indicate_intent::EchoSummary;
 use indicate_interaction::ViewPose3D;
 
-use crate::aux::{AuxChannelId, AuxEntry};
+use crate::aux_channel::{AuxChannelId, AuxEntry};
 use crate::config::{ConfigBlob, EMPTY_CONFIG};
 use crate::space::UnderlayStatus;
 

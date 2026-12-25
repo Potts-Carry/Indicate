@@ -4,7 +4,7 @@ use indicate_instrument_scene::SceneError;
 use indicate_instrument_state::{AircraftState, GroupId};
 use indicate_intent::IntentClass;
 
-use crate::aux::AuxChannelId;
+use crate::aux_channel::AuxChannelId;
 use crate::config::{ConfigError, ConfigKey};
 use crate::context::DrawContext;
 use crate::group_set::GroupSet;
