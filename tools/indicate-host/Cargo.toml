@@ -3,6 +3,7 @@ name = "indicate-host"
 description = "Reference host: the paint clock, single resolve, alert step, liveness watchdog, failure page, and intent routing the backend contract describes (HOST-01)"
 version = "0.1.0"
 edition.workspace = true
+license.workspace = true
 publish = false
 
 [lints]
