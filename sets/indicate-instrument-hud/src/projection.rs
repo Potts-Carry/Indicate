@@ -80,13 +80,13 @@ impl Camera {
     }
 
     /// Projects a body-axis direction (forward, right, down); `None` behind the viewer
-    /// or beyond [`MAX_PROJECTED_PX`].
+    /// or beyond the projection bound of 16 384 px.
     pub fn project_body(&self, v: [f32; 3]) -> Option<ScreenPoint> {
         self.project_view(self.body_to_view(v)?)
     }
 
     /// Projects a view-axis vector (forward, right, down); `None` behind the viewer
-    /// or beyond [`MAX_PROJECTED_PX`].
+    /// or beyond the projection bound of 16 384 px.
     pub(crate) fn project_view(&self, v: [f32; 3]) -> Option<ScreenPoint> {
         let length = libm::sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
         if !length.is_finite() || length <= 0.0 || v[0] < MIN_FORWARD * length {
