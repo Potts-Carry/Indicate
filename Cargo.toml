@@ -54,7 +54,6 @@ indicate-instrument-descriptor = { path = "crates/indicate-instrument-descriptor
 indicate-instrument-panels = { path = "sets/indicate-instrument-panels" }
 indicate-instrument-template = { path = "sets/indicate-instrument-template" }
 indicate-instrument-analog = { path = "sets/indicate-instrument-analog" }
-indicate-instrument-hud = { path = "sets/indicate-instrument-hud" }
 indicate-instrument-volumes = { path = "sets/indicate-instrument-volumes" }
 indicate-instrument-raster = { path = "crates/indicate-instrument-raster" }
 indicate-instrument-conformance = { path = "crates/indicate-instrument-conformance" }
@@ -62,7 +61,6 @@ indicate-instrument-feeder = { path = "crates/indicate-instrument-feeder" }
 indicate-intent = { path = "crates/indicate-intent" }
 indicate-interaction = { path = "crates/indicate-interaction" }
 indicate-plugin-abi = { path = "crates/indicate-plugin-abi" }
-indicate-plugin-host = { path = "crates/indicate-plugin-host" }
 indicate-host = { path = "tools/indicate-host" }
 indicate-instrument-registry = { path = "crates/indicate-instrument-registry" }
 
